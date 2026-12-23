@@ -30,7 +30,7 @@ For example, you can use `Checkbox` in the following way:
 ```r
 shinyApp(
   ui = tagList(
-    Checkbox(onChange = setInput("checkbox", 2), defaultChecked = TRUE, label = "Checkbox"),
+    Checkbox(onChange = setInput("checkbox", 1), defaultChecked = TRUE, label = "Checkbox"),
     textOutput("value")
   ),
   server = function(input, output) {
@@ -39,8 +39,8 @@ shinyApp(
 )
 ```
 
-With `setInput("checkbox", 2)` we create a JavaScript function which takes its second argument
-and sends it to Shiny as `input$checkbox`.
+With `setInput("checkbox", 1)` we create a JavaScript function which takes its second argument
+(using 0-based indexing) and sends it to Shiny as `input$checkbox`.
 The same effect could be achieved with `JS("(e, value) => Shiny.setInputValue('checkbox', value)")`.
 
 The React interface is powerful, but somewhat inconvenient.
